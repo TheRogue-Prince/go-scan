@@ -1,4 +1,4 @@
-﻿package output
+package output
 
 import (
 	"fmt"
@@ -43,11 +43,10 @@ func (p *Printer) PrintOpening(opts config.Options) {
 	if p.Greppable || p.Accessible || opts.NoBanner {
 		return
 	}
-	banner := `.----.  .----.       .----. .---.  .--.  .-. .-.
-| {}  }/  {}  \ ___ { {__  /  ___}/ {} \ |  ` + "`" + `| |
-| .--' \      /|___|.-._} }\     }/  /\  \| |\  |
-` + "`" + `-'     ` + "`" + `----'      ` + "`" + `----'  ` + "`" + `---' ` + "`" + `-'  ` + "`" + `-'` + "`" + `-' ` + "`" + `-'
-The Modern Day Port Scanner (Go-Scan).`
+	banner := `================================
+          GO-SCAN
+    Modern Port Scanner
+================================`
 
 	info := `________________________________________
 : RustScan Exact Replica in Go         :
