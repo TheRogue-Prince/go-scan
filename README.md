@@ -18,17 +18,46 @@ A faithful **Go replica of RustScan** focused on ultra-fast port discovery and s
 
 ## Install / Build
 
+### Linux (with Go installed)
+
 ```sh
 go install github.com/TheRogue-Prince/go-scan@latest
 ```
 
-Or build from source:
+Or clone and install system-wide:
 
 ```sh
+git clone https://github.com/TheRogue-Prince/go-scan.git
+cd go-scan
+go test ./...
 go build -o goscan .
+sudo mv goscan /usr/local/bin/goscan
 ```
 
-On Windows:
+### Linux (without Go installed — cross-compile from Windows)
+
+`goscan` compiles to a standalone binary with zero runtime dependencies. Cross-compile from Windows and copy it to your Linux host:
+
+```powershell
+$env:GOOS = "linux"; $env:GOARCH = "amd64"; go build -o goscan-linux-amd64 .
+# For ARM64 (e.g. Raspberry Pi / ARM VPS):
+$env:GOOS = "linux"; $env:GOARCH = "arm64"; go build -o goscan-linux-arm64 .
+```
+
+Then on the Linux host:
+
+```sh
+chmod +x goscan-linux-amd64
+sudo mv goscan-linux-amd64 /usr/local/bin/goscan
+```
+
+### Linux Runtime Notes
+
+- **Install Nmap:** `sudo apt install nmap` (Debian/Ubuntu/Kali), `sudo pacman -S nmap` (Arch), or `sudo dnf install nmap` (Fedora/RHEL).
+- **Privileges:** Port discovery runs unprivileged (`goscan -a <target> -- -sC -sV`). Use `sudo goscan ...` only when passing privileged Nmap flags such as `-- -sS` or `-- -sU`.
+- **File Descriptor Limit (`--ulimit`):** On Linux/macOS, `-u <limit>` (e.g. `goscan -u 5000 -b 4500 -a <target>`) raises the soft `RLIMIT_NOFILE` limit up to the OS hard limit and automatically scales batch size if the OS limit is lower than `-b`.
+
+### Windows
 
 ```powershell
 go build -o goscan.exe .
