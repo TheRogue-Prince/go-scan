@@ -1,0 +1,7 @@
+# Binaries
+goscan
+goscan.exe
+goscan-linux-*
+*.exe
+*.test
+*.out
